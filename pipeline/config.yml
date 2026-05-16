@@ -1,0 +1,29 @@
+stages:
+  - name: Build
+    type: build
+    commands:
+      - npm install
+      - npm run build
+
+  - name: Acceptance
+    type: test
+    commands:
+      - npm run lint
+      - npm test
+
+  - name: Deploy
+    type: deploy
+    environment:
+      CF_API: https://api.cf.us10-001.hana.ondemand.com
+      CF_ORG: 6e3be494trial_6e3be494trial
+      CF_SPACE: activity-dev
+      CF_USERNAME: rishabhgarg137@gmail.com
+      CF_PASSWORD: Support@2026
+    commands:
+      - cf login -a $CF_API -u $CF_USERNAME -p $CF_PASSWORD -o $CF_ORG -s $CF_SPACE
+      - cf push my-app -f manifest.yml
+
+  - name: Finalize
+    type: finalize
+    commands:
+      - echo "Deployment completed successfully"

@@ -1,0 +1,9 @@
+applications:
+- name: my-app
+  memory: 256M
+  instances: 1
+  buildpacks:
+    - nodejs_buildpack
+  path: .
+  env:
+    NODE_ENV: production
